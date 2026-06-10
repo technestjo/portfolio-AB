@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة التحكم</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body { font-family: 'Cairo', sans-serif; background: #2d1c15; padding: 40px; color: #333; }
+        .admin-container { max-width: 900px; margin: auto; background: #fdfbf7; padding: 30px; border-radius: 10px; box-shadow: 0 10px 30px rgba(0,0,0,0.5); border: 2px solid #cd853f;}
+        .header { display: flex; justify-content: space-between; align-items: center; border-bottom: 2px dashed #cd853f; padding-bottom: 10px; margin-bottom: 30px;}
+        h1 { color: #8b5a2b; margin: 0; }
+        .logout-btn { background: #dc3545; color: white; border: none; padding: 8px 15px; border-radius: 5px; cursor: pointer; font-family: 'Cairo'; }
+        h3 { color: #8b5a2b; margin-bottom: 15px; margin-top: 30px; border-bottom: 1px solid #ddd; padding-bottom: 5px;}
+        .form-group { margin-bottom: 20px; }
+        label { display: block; font-weight: bold; margin-bottom: 8px; color: #555; }
+        input[type="text"], input[type="url"], input[type="file"], select { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 5px; font-family: 'Cairo'; }
+        button { background: #8b5a2b; color: white; border: none; padding: 12px 20px; font-size: 16px; border-radius: 5px; cursor: pointer; font-family: 'Cairo'; font-weight: bold;}
+        button:hover { background: #cd853f; }
+        .btn-full { width: 100%; }
+        .btn-secondary { background: #6c757d; }
+        .btn-danger { background: #dc3545; padding: 8px 12px; }
+        .image-preview { width: 80px; height: 80px; object-fit: cover; border-radius: 5px; border: 1px solid #ccc; background: #eee;}
+        .repeater-item { display: flex; gap: 15px; margin-bottom: 15px; background: #fff; padding: 15px; border: 1px solid #ddd; border-radius: 5px; align-items: center; flex-wrap: wrap;}
+        .repeater-item .fields { flex: 1; display: flex; flex-direction: column; gap: 10px; }
+        .repeater-row { display: flex; gap: 10px; }
+        .repeater-row > div { flex: 1; }
+        .actions { margin-top: 40px; display: flex; gap: 10px; }
+        .alert { padding: 15px; background: #d4edda; color: #155724; border-radius: 5px; margin-bottom: 20px; display: none; text-align: center; font-weight: bold;}
+        .file-upload-wrapper { display: flex; gap: 15px; align-items: center; }
+    </style>
+</head>
+<body>
+    <div class="admin-container">
+        <div class="header">
+            <h1>لوحة التحكم المتقدمة</h1>
+        </div>
+        <div id="success-msg" class="alert">تم إنشاء ملف التعديلات (data.json). قم برفعه إلى GitHub لتطبيق التغييرات!</div>
+        <div id="error-msg" class="alert" style="background:#f8d7da; color:#721c24;">حدث خطأ أثناء الحفظ!</div>
+        
+        <form id="admin-form">
+            <!-- النصوص الأساسية -->
+            <h3>النصوص الأساسية</h3>
+            <div class="form-group">
+                <label>العنوان الرئيسي (Hero Title)</label>
+                <input type="text" id="input-title" required>
+            </div>
+            <div class="form-group">
+                <label>النص الفرعي (Hero Subtitle)</label>
+                <input type="text" id="input-subtitle" required>
+            </div>
+            
+            <!-- الصور الرئيسية -->
+            <h3>اللوجو والخلفية</h3>
+            <div class="form-group">
+                <label>الشعار (اللوجو)</label>
+                <div class="file-upload-wrapper">
+                    <img id="logo-preview" class="image-preview" src="">
+                    <input type="file" id="input-logo" accept="image/*">
+                </div>
+            </div>
+            <div class="form-group">
+                <label>صورة الخلفية</label>
+                <div class="file-upload-wrapper">
+                    <img id="bg-preview" class="image-preview" src="">
+                    <input type="file" id="input-bg" accept="image/*">
+                </div>
+            </div>
+
+            <!-- الروابط المتغيرة -->
+            <h3>الروابط والتواصل</h3>
+            <div id="links-container"></div>
+            <button type="button" class="btn-secondary" onclick="addLinkField()">+ إضافة رابط جديد</button>
+
+            <!-- معرض الصور -->
+            <h3>معرض الصور</h3>
+            <div id="gallery-container"></div>
+            <button type="button" class="btn-secondary" onclick="addGalleryField()">+ إضافة صورة جديدة للمعرض</button>
+
+            <div class="actions">
+                <button type="submit" class="btn-full" id="save-btn">تنزيل ملف التعديلات (data.json)</button>
+            </div>
+            <div style="margin-top: 15px;">
+                <a href="/" class="btn-full btn-secondary" style="display:block; text-align:center; text-decoration:none; background: #333; padding:12px;">العودة للموقع</a>
+            </div>
+        </form>
+    </div>
+
+    <script src="admin.js"></script>
+</body>
+</html>
